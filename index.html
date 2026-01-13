@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Iman Irene</title>
+<style>
+  /* Colors and font */
+  body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    background: linear-gradient(135deg, #ffd1dc, #ffffff);
+    margin:0; padding:0;
+    overflow-x:hidden;
+  }
+  .center { text-align:center; }
+  input, button { padding:10px; border-radius:10px; border:none; font-size:1.2em; }
+  button { background:#ff85a2; color:white; margin:10px; cursor:pointer; }
+  #page2, #page3, #page4, #page5 { display:none; }
+
+  /* CRINGE ALERT page */
+  #page3 h1 { font-size:3em; color:#ff4d6d; }
+
+  /* Love letter page */
+  #messageContainer {
+    max-width:90%;
+    background:#fff0f5;
+    margin:20px auto;
+    padding:20px;
+    border-radius:20px;
+    box-shadow:0 8px 15px rgba(0,0,0,0.2);
+    font-size:1.1em;
+    position:relative;
+  }
+  #messageContainer img { width:80%; border-radius:15px; display:block; margin:15px auto; }
+
+  /* Final gallery */
+  #gallery img { width:80%; border-radius:15px; margin:10px auto; display:block; opacity:0; transition:opacity 1s ease-in; }
+  #finalMessage { font-family:'Papyrus', fantasy; font-size:1.8em; color:#ff3366; margin:20px auto; max-width:90%; opacity:0; }
+
+  /* Floating hearts */
+  .heart {
+    width:20px; height:20px;
+    position:absolute; animation:float 3s linear infinite;
+  }
+  @keyframes float {
+    0% { transform:translateY(0) rotate(0deg); opacity:1; }
+    100% { transform:translateY(-300px) rotate(360deg); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+  <source src="https://files.catbox.moe/6m6y9g.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Page 1: Name Input -->
+<div id="page1" class="center">
+  <h1>Hi Iman Irene! 💗</h1>
+  <p>Type your name:</p>
+  <input type="text" id="nameInput" value="Iman Irene">
+  <br>
+  <button onclick="startLove()">Start</button>
+</div>
+
+<!-- Page 2: Question -->
+<div id="page2" class="center">
+  <h2>Will you accept my love for you?</h2>
+  <button onclick="goToCringe()">Yes</button>
+  <button onclick="goToCringe()">Yesss jugakk HAHHAAH</button>
+</div>
+
+<!-- Page 3: CRINGE ALERT -->
+<div id="page3" class="center">
+  <h1>CRINGE ALERT HAHAHAH</h1>
+  <button onclick="goToMessage()">Next</button>
+</div>
+
+<!-- Page 4: Message + Picture -->
+<div id="page4" class="center">
+  <div id="messageContainer"></div>
+</div>
+
+<!-- Page 5: Gallery + Final Message -->
+<div id="page5" class="center">
+  <div id="gallery">
+    <img src="https://i.postimg.cc/260z8PcK/IMG-0028.jpg" alt="Us together">
+  </div>
+  <div id="finalMessage">If my memories were erased and life gave me another choice again, I am 100% convinced I'd fall in love with you again.</div>
+</div>
+
+<script>
+  // Floating hearts generator
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.background = 'pink';
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),3000);
+  }
+  setInterval(createHeart, 500);
+
+  // Start love
+  function startLove() {
+    document.getElementById('page1').style.display='none';
+    document.getElementById('page2').style.display='block';
+    // play music after tap
+    document.getElementById('bgMusic').play();
+  }
+
+  function goToCringe() {
+    document.getElementById('page2').style.display='none';
+    document.getElementById('page3').style.display='block';
+  }
+
+  function goToMessage() {
+    document.getElementById('page3').style.display='none';
+    document.getElementById('page4').style.display='block';
+
+    const messageLines = [
+      "buat apaa tuu HAHHHA💗",
+      "I dont say this as much but thank youuu Iman Irene HAHAAHA, you meant so much for me. Being with you, even in this short time has made my days brighter and more fun. And even before I confessed, when we were just friends, your presence is such a joyful rides in my life. This memory will stayed with me.",
+      "I love how you do this little things so effortlessly, how you ask my day, how you listen to my stories and how you shared yours, how you try to understand me. It may seem small, but at least for me, it means so damn muchh. Your thoughtfulness and you, yourself is too special.",
+      "Remember when we talked for hours? Sometimes talking about random things, sometimes deep conversations when things got real or even maybe just for fun, is something i held close to my heart. You make me feel seen and realise things that i didn't even know I can share about.",
+      "For our first moment together until today, every fun and complicated memories, i will cherish it.",
+      '<img src="https://i.postimg.cc/wBvz4WTQ/IMG-9850.jpg" alt="Us together">'
+    ];
+
+    const container = document.getElementById('messageContainer');
+    let delay = 0;
+    messageLines.forEach(line=>{
+      setTimeout(()=>{
+        container.innerHTML += '<p>'+line+'</p>';
+      }, delay);
+      delay += 2000;
+    });
+
+    // After last line, go to gallery
+    setTimeout(()=>{ document.getElementById('page4').style.display='none'; document.getElementById('page5').style.display='block'; revealGallery(); }, delay + 1500);
+  }
+
+  function revealGallery() {
+    const galleryImg = document.querySelector('#gallery img');
+    galleryImg.style.opacity = 1;
+    // Reveal final message slowly
+    const finalMsg = document.getElementById('finalMessage');
+    setTimeout(()=>{ finalMsg.style.opacity=1; }, 2000);
+  }
+</script>
+</body>
+</html>
